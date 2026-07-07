@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MUNCH | 서울권 대학생 마케팅 동아리</title>
+<title>MUNCH | 서울권 대학생 연합 마케팅 동아리 크루 모집</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -36,19 +36,26 @@
   .mono{font-family:'Space Mono',monospace;}
   a{color:inherit;}
   img{max-width:100%;display:block;}
+  section{padding:5vw 6vw;}
+  .section-label{
+    font-size:13px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--red-dark); margin-bottom:14px;
+  }
+  .section-title{font-size:clamp(26px,3vw,38px); line-height:1.3; margin:0 0 12px;}
+  .section-desc{font-size:15px; color:var(--ink-soft); line-height:1.7; max-width:640px; margin:0 0 36px;}
 
   /* ---------- NAV ---------- */
   .nav{
     position:sticky; top:0; z-index:50;
     display:flex; align-items:center; justify-content:space-between;
-    padding:18px 6vw;
+    padding:16px 6vw;
     background:rgba(246,239,222,0.9);
     backdrop-filter:blur(6px);
     border-bottom:1px solid var(--line);
   }
   .nav-logo{font-size:20px; letter-spacing:0.5px;}
-  .nav-links{display:flex; gap:28px; font-size:14px; font-weight:600;}
-  .nav-links a{text-decoration:none; opacity:0.75; transition:opacity .2s;}
+  .nav-links{display:flex; gap:24px; font-size:13.5px; font-weight:600;}
+  .nav-links a{text-decoration:none; opacity:0.75; transition:opacity .2s; white-space:nowrap;}
   .nav-links a:hover{opacity:1;}
   .nav-cta{
     font-size:13px; font-weight:700; padding:9px 18px;
@@ -58,162 +65,113 @@
     border: 1.5px solid var(--ink);
     white-space:nowrap;
   }
-  .burger{display:none;}
 
   /* ---------- HERO ---------- */
-  .hero{
-    background:var(--ink);
-    color:var(--cream);
-    padding:8vw 6vw 6vw;
-    position:relative;
-    overflow:hidden;
-  }
-  .eyebrow{
-    display:inline-flex; align-items:center; gap:8px;
-    font-size:13px; letter-spacing:1.5px; text-transform:uppercase;
-    color:var(--yellow); font-weight:700; margin-bottom:22px;
-  }
+  .hero{background:var(--ink); color:var(--cream); padding:8vw 6vw 6vw; position:relative; overflow:hidden;}
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:13px; letter-spacing:1.5px; text-transform:uppercase; color:var(--yellow); font-weight:700; margin-bottom:22px;}
   .eyebrow::before{content:"📣"; filter:grayscale(1) brightness(1.6);}
   .wordmark-wrap{position:relative; display:inline-block; line-height:0.82;}
-  .wordmark{
-    font-size:clamp(64px,14vw,168px);
-    letter-spacing:2px;
-    margin:0;
-  }
-  .bite{
-    position:absolute;
-    width:14%; aspect-ratio:1/1;
-    background:var(--ink);
-    border-radius:50%;
-    top:-6%; right:16%;
-  }
-  .bite.two{
-    width:8%; top:2%; right:8%;
-  }
-  .hero-sub{
-    max-width:640px; margin-top:28px;
-    font-size:clamp(16px,2.4vw,20px); line-height:1.65;
-    color:rgba(246,239,222,0.86);
-  }
-  .ticker{
-    margin-top:52px;
-    border-top:1px solid var(--line-dark);
-    border-bottom:1px solid var(--line-dark);
-    padding:14px 0;
-    overflow:hidden;
-    white-space:nowrap;
-  }
-  .ticker-track{
-    display:inline-block;
-    animation: scroll 22s linear infinite;
-    font-size:14px; letter-spacing:2px; font-weight:700;
-  }
+  .wordmark{font-size:clamp(56px,13vw,152px); letter-spacing:2px; margin:0;}
+  .bite{position:absolute; width:14%; aspect-ratio:1/1; background:var(--ink); border-radius:50%; top:-6%; right:16%;}
+  .bite.two{width:8%; top:2%; right:8%;}
+  .hero-kicker{font-size:clamp(16px,2vw,20px); font-weight:700; margin-top:18px; color:var(--yellow);}
+  .hero-sub{max-width:660px; margin-top:16px; font-size:clamp(15px,2.1vw,17.5px); line-height:1.75; color:rgba(246,239,222,0.86);}
+  .ticker{margin-top:44px; border-top:1px solid var(--line-dark); border-bottom:1px solid var(--line-dark); padding:14px 0; overflow:hidden; white-space:nowrap;}
+  .ticker-track{display:inline-block; animation: scroll 22s linear infinite; font-size:14px; letter-spacing:2px; font-weight:700;}
   .ticker-track span{margin-right:40px; color:var(--yellow);}
   .ticker-track span b{color:var(--cream); font-weight:700;}
-  @keyframes scroll{
-    from{transform:translateX(0);}
-    to{transform:translateX(-50%);}
-  }
-  .hero-ctas{display:flex; gap:14px; margin-top:44px; flex-wrap:wrap;}
-  .btn{
-    display:inline-flex; align-items:center; gap:8px;
-    padding:14px 26px; border-radius:100px;
-    font-size:14px; font-weight:700; text-decoration:none;
-    border:1.5px solid var(--ink); cursor:pointer;
-  }
+  @keyframes scroll{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+  .hero-ctas{display:flex; gap:14px; margin-top:40px; flex-wrap:wrap;}
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:100px; font-size:14px; font-weight:700; text-decoration:none; border:1.5px solid var(--ink); cursor:pointer;}
   .btn-primary{background:var(--red); color:var(--paper); box-shadow:3px 3px 0 var(--cream);}
-  .btn-ghost{background:transparent; color:var(--cream); border-color:var(--line-dark);}
-  .hero .btn-ghost{border-color:rgba(246,239,222,0.5);}
-
-  section{padding:5vw 6vw;}
+  .btn-ghost{background:transparent; color:var(--cream); border-color:rgba(246,239,222,0.5);}
+  .btn-dark{background:transparent; color:var(--ink); border-color:var(--ink);}
 
   /* ---------- ABOUT ---------- */
-  .about{
-    display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px;
-    align-items:start;
-  }
-  .section-label{
-    font-size:13px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;
-    color:var(--red-dark); margin-bottom:14px;
-  }
-  .about h2{
-    font-size:clamp(28px,3.4vw,42px); line-height:1.3; margin:0 0 20px;
-  }
-  .about p{font-size:16px; line-height:1.85; color:var(--ink-soft); margin:0 0 16px;}
-  .about p:last-of-type{margin-bottom:0;}
+  .about{display:block;}
+  .about > div{max-width:680px;}
+  .about h2{font-size:clamp(26px,3.2vw,38px); line-height:1.35; margin:0 0 18px;}
+  .about p{font-size:15.5px; line-height:1.85; color:var(--ink-soft); margin:0 0 14px;}
+  .disclaimer{font-size:12px; color:var(--ink-soft); border-top:1px solid var(--line); padding-top:14px; margin-top:20px; line-height:1.7;}
 
-  .nutrition{
-    background:var(--paper);
-    border:3px solid var(--ink);
-    border-radius:4px;
-    padding:22px 26px;
-  }
-  .nutrition-title{
-    font-size:26px; font-weight:900; border-bottom:8px solid var(--ink); padding-bottom:8px; margin-bottom:6px;
-  }
-  .nutrition-sub{font-size:13px; color:var(--ink-soft); border-bottom:4px solid var(--ink); padding-bottom:8px; margin-bottom:8px;}
-  .nutrition-row{
-    display:flex; justify-content:space-between; align-items:baseline;
-    padding:9px 0; border-bottom:1px solid var(--line); font-size:14px;
-  }
-  .nutrition-row.total{border-bottom:6px solid var(--ink); font-weight:800; font-size:16px; padding-top:14px;}
+  .nutrition{background:var(--paper); border:3px solid var(--ink); border-radius:4px; padding:22px 26px;}
+  .nutrition-title{font-size:24px; font-weight:900; border-bottom:8px solid var(--ink); padding-bottom:8px; margin-bottom:6px;}
+  .nutrition-sub{font-size:12.5px; color:var(--ink-soft); border-bottom:4px solid var(--ink); padding-bottom:8px; margin-bottom:8px;}
+  .nutrition-row{display:flex; justify-content:space-between; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--line); font-size:13.5px;}
+  .nutrition-row.total{border-bottom:6px solid var(--ink); font-weight:800; font-size:15px; padding-top:12px;}
   .nutrition-row .amt{font-weight:700;}
-  .nutrition-note{font-size:11.5px; color:var(--ink-soft); margin-top:14px; line-height:1.6;}
+  .nutrition-note{font-size:11px; color:var(--ink-soft); margin-top:12px; line-height:1.6;}
+
+  /* ---------- 모집대상 ---------- */
+  .target-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+  .target-card{background:var(--paper); border:1.5px solid var(--ink); border-radius:14px; padding:18px 20px; display:flex; align-items:flex-start; gap:12px; font-size:14.5px; line-height:1.6;}
+  .target-card .mark{color:var(--green-dark); font-weight:900; font-size:16px;}
+
+  /* ---------- 활동내용 (성분 카드) ---------- */
+  .activity-list{display:flex; flex-direction:column; gap:14px;}
+  .activity-item{background:var(--paper); border:1.5px solid var(--ink); border-radius:16px; padding:26px 30px; display:grid; grid-template-columns:64px 1fr; gap:20px; align-items:start;}
+  .activity-num{font-size:28px; font-weight:900; color:var(--red); font-family:'Space Mono',monospace;}
+  .activity-item h3{margin:0 0 8px; font-size:19px;}
+  .activity-item ul{margin:0; padding-left:18px; color:var(--ink-soft); font-size:14px; line-height:1.8;}
+
+  /* ---------- 일정 타임라인 ---------- */
+  .timeline{position:relative; padding-left:2px;}
+  .timeline-item{position:relative; padding-left:40px; padding-bottom:32px; border-left:2px solid var(--line);}
+  .timeline-item:last-child{border-left:2px solid transparent; padding-bottom:0;}
+  .timeline-dot{position:absolute; left:-9px; top:0; width:18px; height:18px; border-radius:50%; background:var(--yellow); border:2px solid var(--ink);}
+  .timeline-step{font-size:12px; font-weight:700; color:var(--red-dark); letter-spacing:1px; margin-bottom:4px;}
+  .timeline-item h4{margin:0 0 6px; font-size:18px;}
+  .timeline-item p{margin:0; font-size:14px; color:var(--ink-soft); line-height:1.7;}
+
+  /* ---------- 활동방식 info cards ---------- */
+  .info-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .info-card{background:var(--ink); color:var(--cream); border-radius:16px; padding:26px; }
+  .info-card .label{font-size:12.5px; color:var(--yellow); font-weight:700; letter-spacing:1px; margin-bottom:10px; text-transform:uppercase;}
+  .info-card .value{font-size:19px; font-weight:700; margin-bottom:6px;}
+  .info-card .sub{font-size:13px; color:rgba(246,239,222,0.7); line-height:1.6;}
+
+  /* ---------- 모집절차 ---------- */
+  .procedure{display:flex; gap:0; flex-wrap:wrap;}
+  .proc-step{flex:1; min-width:140px; text-align:center; padding:22px 14px; position:relative;}
+  .proc-step:not(:last-child)::after{content:"→"; position:absolute; right:-4px; top:50%; transform:translateY(-50%); font-size:18px; color:var(--red); font-weight:700;}
+  .proc-num{width:34px; height:34px; border-radius:50%; background:var(--red); color:var(--paper); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; margin:0 auto 10px;}
+  .proc-step p{font-size:13.5px; font-weight:600; margin:0; line-height:1.5;}
+
+  /* ---------- 회비 ---------- */
+  .fee-card{background:var(--paper); border:1.5px dashed var(--ink); border-radius:14px; padding:22px 26px; display:flex; align-items:center; gap:18px; flex-wrap:wrap;}
+  .fee-badge{background:var(--green); color:var(--green-dark); font-weight:800; font-size:13px; padding:6px 16px; border-radius:100px;}
+  .fee-card p{margin:0; font-size:14px; color:var(--ink-soft); line-height:1.7; flex:1; min-width:220px;}
+
+  /* ---------- CTA 배너 ---------- */
+  .cta-banner{background:var(--red); color:var(--paper); border-radius:24px; padding:48px 6vw; text-align:center; margin:0 6vw 5vw;}
+  .cta-banner h2{font-size:clamp(24px,3.4vw,36px); margin:0 0 14px;}
+  .cta-banner p{font-size:15px; margin:0 0 28px; opacity:0.92;}
+  .cta-buttons{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  .cta-buttons .btn-primary{background:var(--ink); color:var(--cream); box-shadow:3px 3px 0 var(--yellow);}
+  .cta-buttons .btn-ghost{color:var(--paper); border-color:rgba(255,252,244,0.6);}
 
   /* ---------- NOTICE (ticket) ---------- */
   .notice{background:var(--ink); color:var(--cream);}
   .notice .section-label{color:var(--yellow);}
-  .ticket{
-    display:flex; align-items:center; justify-content:space-between; gap:24px;
-    flex-wrap:wrap;
-    background:var(--cream); color:var(--ink);
-    border-radius:16px; padding:30px 34px;
-    position:relative;
-  }
-  .ticket::before, .ticket::after{
-    content:""; position:absolute; top:50%; transform:translateY(-50%);
-    width:28px; height:28px; background:var(--ink); border-radius:50%;
-  }
-  .ticket::before{left:-14px;}
-  .ticket::after{right:-14px;}
-  .ticket-stub{
-    border-left:2px dashed var(--line);
-    padding-left:24px; margin-left:4px;
-    display:flex; align-items:center;
-  }
-  .ticket-tag{
-    display:inline-block; font-size:12px; font-weight:700; letter-spacing:1px;
-    background:var(--yellow); color:var(--yellow-dark);
-    padding:4px 12px; border-radius:100px; margin-bottom:12px;
-  }
+  .ticket{display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; background:var(--cream); color:var(--ink); border-radius:16px; padding:30px 34px; position:relative;}
+  .ticket::before, .ticket::after{content:""; position:absolute; top:50%; transform:translateY(-50%); width:28px; height:28px; background:var(--ink); border-radius:50%;}
+  .ticket::before{left:-14px;} .ticket::after{right:-14px;}
+  .ticket-stub{border-left:2px dashed var(--line); padding-left:24px; margin-left:4px; display:flex; align-items:center;}
+  .ticket-tag{display:inline-block; font-size:12px; font-weight:700; letter-spacing:1px; background:var(--yellow); color:var(--yellow-dark); padding:4px 12px; border-radius:100px; margin-bottom:12px;}
   .ticket h3{font-size:clamp(20px,2.6vw,28px); margin:0 0 6px;}
   .ticket p{margin:0; color:var(--ink-soft); font-size:14px;}
 
   /* ---------- ACTIVITIES ---------- */
-  .activity-card{
-    background:var(--paper); border:1.5px solid var(--ink);
-    border-radius:16px; padding:34px; display:flex; gap:28px;
-    align-items:center; flex-wrap:wrap; justify-content:space-between;
-  }
-  .activity-index{
-    font-size:13px; font-weight:700; color:var(--green-dark);
-    background:rgba(140,162,74,0.18); padding:4px 12px; border-radius:100px;
-    display:inline-block; margin-bottom:14px;
-  }
-  .activity-card h3{font-size:24px; margin:0 0 10px;}
-  .activity-card p{margin:0 0 16px; color:var(--ink-soft); font-size:14.5px; line-height:1.7; max-width:520px;}
+  .project-card{background:var(--paper); border:1.5px solid var(--ink); border-radius:16px; padding:34px; display:flex; gap:28px; align-items:center; flex-wrap:wrap; justify-content:space-between;}
+  .project-tag{font-size:13px; font-weight:700; color:var(--green-dark); background:rgba(140,162,74,0.18); padding:4px 12px; border-radius:100px; display:inline-block; margin-bottom:14px;}
+  .project-card h3{font-size:24px; margin:0 0 10px;}
+  .project-card p{margin:0 0 16px; color:var(--ink-soft); font-size:14.5px; line-height:1.7; max-width:520px;}
   .tags{display:flex; gap:8px; flex-wrap:wrap;}
   .tag{font-size:12.5px; font-weight:600; padding:5px 12px; border:1px solid var(--line); border-radius:100px; color:var(--ink-soft);}
 
   /* ---------- GALLERY ---------- */
-  .gallery-grid{
-    display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:28px;
-  }
-  .tile{
-    aspect-ratio:1/1.05; border-radius:14px; position:relative; overflow:hidden;
-    display:flex; align-items:flex-end; padding:16px;
-    border:1.5px solid var(--ink);
-  }
+  .gallery-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:28px;}
+  .tile{aspect-ratio:1/1.05; border-radius:14px; position:relative; overflow:hidden; display:flex; align-items:flex-end; padding:16px; border:1.5px solid var(--ink);}
   .tile span{font-size:13px; font-weight:700; color:var(--paper); position:relative; z-index:2;}
   .tile::before{content:""; position:absolute; inset:0; opacity:0.9;}
   .tile.t1::before{background:repeating-linear-gradient(135deg,var(--red),var(--red) 14px,var(--red-dark) 14px,var(--red-dark) 28px);}
@@ -222,29 +180,22 @@
   .tile.t4::before{background:repeating-linear-gradient(135deg,var(--ink-soft),var(--ink-soft) 14px,var(--ink) 14px,var(--ink) 28px);}
   .tile::after{content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.55), transparent 60%); z-index:1;}
 
-  .embed-card{
-    margin-top:20px; display:flex; align-items:center; justify-content:space-between;
-    gap:20px; flex-wrap:wrap;
-    background:var(--ink); color:var(--cream);
-    border-radius:16px; padding:26px 30px;
-  }
+  .embed-card{margin-top:20px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; background:var(--ink); color:var(--cream); border-radius:16px; padding:26px 30px;}
   .embed-card p{margin:0; font-size:14px; color:rgba(246,239,222,0.8);}
   .embed-card h4{margin:0 0 6px; font-size:18px;}
 
-  /* ---------- FOOTER ---------- */
-  footer{
-    background:var(--ink); color:rgba(246,239,222,0.6);
-    padding:40px 6vw 30px;
-    display:flex; justify-content:space-between; align-items:center;
-    flex-wrap:wrap; gap:16px; font-size:13px;
-    border-top:1px solid var(--line-dark);
-  }
+  footer{background:var(--ink); color:rgba(246,239,222,0.6); padding:40px 6vw 30px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; font-size:13px; border-top:1px solid var(--line-dark);}
   footer .foot-logo{color:var(--cream); font-size:16px; letter-spacing:0.5px;}
 
   @media (max-width:860px){
     .nav-links{display:none;}
     .about{grid-template-columns:1fr;}
+    .target-grid{grid-template-columns:1fr;}
+    .activity-item{grid-template-columns:1fr;}
+    .info-grid{grid-template-columns:1fr;}
     .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .proc-step:not(:last-child)::after{content:"↓"; right:50%; top:auto; bottom:-10px; transform:translateX(50%);}
+    .procedure{flex-direction:column;}
     .ticket-stub{border-left:none; padding-left:0; margin-left:0; border-top:2px dashed var(--line); padding-top:16px; width:100%; justify-content:flex-start;}
     .ticket{flex-direction:column; align-items:flex-start;}
   }
@@ -256,84 +207,210 @@
   <div class="nav-logo display">MUNCH</div>
   <div class="nav-links">
     <a href="#about">소개</a>
-    <a href="#notice">공지사항</a>
-    <a href="#activity">1기 활동</a>
-    <a href="#gallery">갤러리</a>
+    <a href="#activity-detail">활동내용</a>
+    <a href="#schedule">일정</a>
+    <a href="#apply">지원방법</a>
+    <a href="#gallery">활동기록</a>
   </div>
-  <a class="nav-cta" href="https://app.notion.com/p/26-2-89423d52a3bc82c09aaa81cea3ceb668?pvs=21" target="_blank" rel="noopener">2기 지원하기</a>
+  <a class="nav-cta" href="https://forms.gle/ZKC1h4ixKoAxQyWMA" target="_blank" rel="noopener">지원하기</a>
 </nav>
 
 <section class="hero">
-  <div class="eyebrow">새로운 문화 트렌드를 만들어내다</div>
+  <div class="eyebrow">마케팅 동아리 &lt; MUNCH &gt; 크루 모집</div>
   <div class="wordmark-wrap">
     <h1 class="wordmark display">MUNCH</h1>
     <div class="bite"></div>
     <div class="bite two"></div>
   </div>
-  <p class="hero-sub">MUNCH는 서울권 대학생들이 모여 만든 마케팅 스터디 &amp; 프로젝트 동아리입니다. 단순히 배우는 마케팅이 아닌, 직접 보고·분석하고·기획하며 감각을 키워요. 브랜드와 시장을 읽고, 우리만의 아이디어로 새로운 문화와 유행을 만들어봅니다.</p>
+  <div class="hero-kicker">Make Up New Cultural Hype : 새로운 문화 트렌드를 만들어내다</div>
+  <p class="hero-sub">단순히 배우는 마케팅이 아닌, 직접 눈으로 보고 분석하고 기획하며 마케팅 감각을 키우는 대학생 연합동아리 MUNCH에서 함께할 크루를 모집합니다! 트렌드를 소비하는 사람이 아니라, 트렌드를 만드는 사람이 되고 싶다면. 아이디어를 현실로 만들고, 함께 성장하는 경험을 MUNCH에서 시작해보세요.</p>
 
   <div class="ticker">
     <div class="ticker-track mono">
       <span><b>M</b>AKE UP NEW CULTURAL HYPE</span>
-      <span><b>M</b>AKE</span>
-      <span><b>U</b>P</span>
-      <span><b>N</b>EW</span>
-      <span><b>C</b>ULTURAL</span>
-      <span><b>H</b>YPE</span>
+      <span><b>M</b>AKE</span><span><b>U</b>P</span><span><b>N</b>EW</span><span><b>C</b>ULTURAL</span><span><b>H</b>YPE</span>
       <span><b>M</b>AKE UP NEW CULTURAL HYPE</span>
-      <span><b>M</b>AKE</span>
-      <span><b>U</b>P</span>
-      <span><b>N</b>EW</span>
-      <span><b>C</b>ULTURAL</span>
-      <span><b>H</b>YPE</span>
+      <span><b>M</b>AKE</span><span><b>U</b>P</span><span><b>N</b>EW</span><span><b>C</b>ULTURAL</span><span><b>H</b>YPE</span>
     </div>
   </div>
 
   <div class="hero-ctas">
-    <a class="btn btn-primary" href="https://app.notion.com/p/26-2-89423d52a3bc82c09aaa81cea3ceb668?pvs=21" target="_blank" rel="noopener">26년 2기 모집 공고 보기 →</a>
-    <a class="btn btn-ghost" href="#about">동아리 소개 보기</a>
+    <a class="btn btn-primary" href="https://forms.gle/ZKC1h4ixKoAxQyWMA" target="_blank" rel="noopener">구글폼으로 지원하기 →</a>
+    <a class="btn btn-ghost" href="https://open.kakao.com/o/sUFIKOji" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
   </div>
 </section>
 
 <section class="about" id="about">
   <div>
-    <div class="section-label">MUNCH 동아리 소개</div>
+    <div class="section-label">동아리 소개</div>
     <h2>이론 말고, 직접 씹고 뜯고<br>맛보는 마케팅.</h2>
-    <p>MUNCH는 서울권 대학생들이 모여 만든 마케팅 스터디 &amp; 프로젝트 동아리입니다. 강의실 안 이론에 그치지 않고, 실제 브랜드와 캠페인을 직접 관찰·분석하며 시장을 읽는 감각을 키웁니다.</p>
-    <p>여기서 그치지 않아요. 배운 것을 바탕으로 우리만의 아이디어를 기획하고, 작은 프로젝트로 실행까지 이어갑니다. 브랜드와 트렌드를 우적우적 씹어먹으며, 다음 유행을 직접 만들어보는 것이 MUNCH의 목표입니다.</p>
-  </div>
-
-  <div class="nutrition mono">
-    <div class="nutrition-title">MUNCH 성분표</div>
-    <div class="nutrition-sub">1회 활동 기준 · 트렌드 흡수율 100%</div>
-    <div class="nutrition-row"><span>브랜드 분석</span><span class="amt">35g</span></div>
-    <div class="nutrition-row"><span>캠페인 기획</span><span class="amt">28g</span></div>
-    <div class="nutrition-row"><span>시장 리서치</span><span class="amt">20g</span></div>
-    <div class="nutrition-row"><span>크리에이티브 아이디어</span><span class="amt">17g</span></div>
-    <div class="nutrition-row total"><span>총 트렌드 흡수량</span><span class="amt">100%</span></div>
-    <div class="nutrition-note">⚠ 알레르기 유발요소: 지루한 이론 수업 없음. 소량의 팀워크와 다량의 실행력을 포함하고 있습니다.</div>
+    <p>MUNCH는 서울권 대학생 운영진이 자치적으로 운영하는 대학생 연합 마케팅 동아리입니다.</p>
+    <p>유명 광고 캠페인이 누구를 위해, 어떤 전략으로 기획되었는지 분석하고, 소비자의 마음을 움직인 인사이트를 함께 찾아갑니다.</p>
+    <p>브랜드를 보는 시선이 달라지면, 일상 속 모든 것이 마케팅의 인사이트가 됩니다.</p>
+    <div class="disclaimer">※ 특정 기업, 학원, 종교, 정당, 시민단체와 관련 없는 대학생 자치 동아리이며, 외부 기관의 지원이나 대가성 활동 없이 운영됩니다.</div>
   </div>
 </section>
 
-<section class="notice" id="notice">
-  <div class="section-label">공지사항</div>
-  <div class="ticket">
-    <div>
-      <span class="ticket-tag">RECRUITING</span>
-      <h3>26년 2기 신규 회원 모집 공고</h3>
-      <p>MUNCH와 함께 다음 유행을 만들어갈 2기 멤버를 찾습니다.</p>
+<section id="target">
+  <div class="section-label">모집 대상</div>
+  <h2 class="section-title">이런 분이라면 MUNCH와 잘 맞아요.</h2>
+  <div class="target-grid">
+    <div class="target-card"><span class="mark">✔</span><span>마케팅을 처음 접하지만 관심 있는 분</span></div>
+    <div class="target-card"><span class="mark">✔</span><span>브랜드·광고·트렌드에 관심 있는 분</span></div>
+    <div class="target-card"><span class="mark">✔</span><span>기획 및 공모전 경험을 쌓고 싶은 분</span></div>
+    <div class="target-card"><span class="mark">✔</span><span>서울 및 수도권에서 활동 가능한 대학생</span></div>
+    <div class="target-card"><span class="mark">✔</span><span>전공 무관, 초보자 환영</span></div>
+  </div>
+</section>
+
+<section id="activity-detail">
+  <div class="section-label">활동 내용</div>
+  <h2 class="section-title">직접 보고, 분석하고, 기획하는 실전 중심 활동</h2>
+  <div class="activity-list">
+    <div class="activity-item">
+      <div class="activity-num mono">01</div>
+      <div>
+        <h3>마케팅 기초 스터디</h3>
+        <ul>
+          <li>마케팅 기본 개념(STP, 4P, 브랜딩 등) 학습</li>
+          <li>매주 주제에 맞춰 발표 및 토론 진행</li>
+        </ul>
+      </div>
     </div>
-    <div class="ticket-stub">
-      <a class="btn btn-primary" href="https://app.notion.com/p/26-2-89423d52a3bc82c09aaa81cea3ceb668?pvs=21" target="_blank" rel="noopener">공고 자세히 보기 →</a>
+    <div class="activity-item">
+      <div class="activity-num mono">02</div>
+      <div>
+        <h3>브랜드·광고 사례 분석</h3>
+        <ul>
+          <li>유명 브랜드와 광고 캠페인 분석</li>
+          <li>타깃과 전략 분석, 소비자 반응과 성공 요인 함께 알아보기</li>
+        </ul>
+      </div>
+    </div>
+    <div class="activity-item">
+      <div class="activity-num mono">03</div>
+      <div>
+        <h3>트렌드 리서치 및 현장 조사</h3>
+        <ul>
+          <li>팝업스토어, 브랜드 매장, 편집숍 등 방문</li>
+          <li>사람들이 왜 찾는지, 인기 요인 분석 및 인사이트 공유</li>
+        </ul>
+      </div>
+    </div>
+    <div class="activity-item">
+      <div class="activity-num mono">04</div>
+      <div>
+        <h3>마케팅 기획 프로젝트</h3>
+        <ul>
+          <li>팀별로 브랜드·서비스를 선정해 마케팅 기획</li>
+          <li>시장조사 → 경쟁사 분석 → 타깃 설정(STP) → 전략 기획 → 발표자료 제작</li>
+          <li>활동 종료 후 결과물은 포트폴리오 형태로 정리 가능</li>
+        </ul>
+      </div>
+    </div>
+    <div class="activity-item">
+      <div class="activity-num mono">05</div>
+      <div>
+        <h3>공모전 및 실전 경험</h3>
+        <ul>
+          <li>희망자에 한하여 마케팅·광고 공모전 참가</li>
+          <li>아이디어 회의, 발표 연습, 피드백 진행 등을 함께</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="activity">
+<section id="schedule">
+  <div class="section-label">활동 일정</div>
+  <h2 class="section-title">5단계로 완성되는 한 학기</h2>
+  <p class="section-desc">활동 내용은 일정에 따라 일부 변경될 수 있습니다.</p>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-step mono">STEP 1</div>
+      <h4>OT 및 대면모임</h4>
+      <p>OT 및 동아리 소개, 크루들과의 첫 만남</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-step mono">STEP 2</div>
+      <h4>기초 및 사례 분석하기</h4>
+      <p>마케팅 기초 이론, 브랜드 및 광고 사례 분석</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-step mono">STEP 3</div>
+      <h4>직접 경험하기</h4>
+      <p>팝업스토어 및 브랜드 매장 방문, 트렌드 분석 및 인사이트 공유</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-step mono">STEP 4</div>
+      <h4>프로젝트 기획하기</h4>
+      <p>팀별 프로젝트 기획, 시장조사 및 전략 수립</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--red);"></div>
+      <div class="timeline-step mono">STEP 5</div>
+      <h4>최종 발표</h4>
+      <p>팀별 프로젝트 결과 발표</p>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="section-label">활동 방식</div>
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="label">활동 기간</div>
+      <div class="value">2026.07 – 2027.02</div>
+      <div class="sub">약 7개월간 진행됩니다.</div>
+    </div>
+    <div class="info-card">
+      <div class="label">정기 모임</div>
+      <div class="value">월 2회</div>
+      <div class="sub">회당 약 1~2시간 소요됩니다.</div>
+    </div>
+    <div class="info-card">
+      <div class="label">활동 장소</div>
+      <div class="value">서울 (홍대·합정·상수·영등포구청 인근)</div>
+      <div class="sub">스터디룸 및 카페에서 진행합니다.</div>
+    </div>
+  </div>
+</section>
+
+<section id="apply">
+  <div class="section-label">모집 절차</div>
+  <h2 class="section-title">지원부터 활동 시작까지</h2>
+  <p class="section-desc">모집 일정 및 결과 발표는 지원자에게 개별 안내됩니다.</p>
+  <div class="procedure">
+    <div class="proc-step"><div class="proc-num mono">1</div><p>구글폼 지원</p></div>
+    <div class="proc-step"><div class="proc-num mono">2</div><p>서류 확인</p></div>
+    <div class="proc-step"><div class="proc-num mono">3</div><p>통화 안내</p></div>
+    <div class="proc-step"><div class="proc-num mono">4</div><p>OT 참석 후<br>활동 시작</p></div>
+  </div>
+
+  <div class="fee-card" style="margin-top:36px;">
+    <span class="fee-badge">회비 없음</span>
+    <p>다만 스터디룸 대관 등 활동에 필요한 비용이 발생하는 경우에는 사전에 안내하며, 필요한 경우에만 1/N로 진행합니다. 모든 비용 사용 내역은 동아리원에게 투명하게 공유됩니다.</p>
+  </div>
+</section>
+
+<div class="cta-banner">
+  <h2 class="display" style="letter-spacing:0.5px;">지금, MUNCH의 크루가 되어보세요</h2>
+  <p>트렌드를 소비하는 사람이 아니라, 만드는 사람으로.</p>
+  <div class="cta-buttons">
+    <a class="btn btn-primary" href="https://forms.gle/ZKC1h4ixKoAxQyWMA" target="_blank" rel="noopener">구글폼으로 지원하기 →</a>
+    <a class="btn btn-ghost" href="https://open.kakao.com/o/sUFIKOji" target="_blank" rel="noopener">카카오톡 오픈채팅 문의</a>
+  </div>
+</div>
+
+<section id="activity" style="padding-top:0;">
   <div class="section-label">1기 활동</div>
-  <div class="activity-card">
+  <div class="project-card">
     <div>
-      <span class="activity-index">PROJECT</span>
+      <span class="project-tag">PROJECT</span>
       <h3>광고 캠페인 분석</h3>
       <p>1기 멤버들이 실제 브랜드 캠페인을 뜯어보며 전략과 크리에이티브를 분석한 프로젝트입니다.</p>
       <div class="tags">
@@ -342,26 +419,19 @@
         <span class="tag">#1기프로젝트</span>
       </div>
     </div>
-    <a class="btn btn-ghost" style="border-color:var(--ink); color:var(--ink);" href="https://app.notion.com/p/0bd23d52a3bc8233acf481b53b358f55?pvs=21" target="_blank" rel="noopener">프로젝트 보기 →</a>
+    <a class="btn btn-dark" href="https://app.notion.com/p/0bd23d52a3bc8233acf481b53b358f55?pvs=21" target="_blank" rel="noopener">프로젝트 보기 →</a>
   </div>
 </section>
 
 <section id="gallery">
-  <div class="section-label">활동 사진 (+ 머리 식히러~)</div>
-  <div class="gallery-grid">
-    <div class="tile t1"><span>MT 스냅</span></div>
-    <div class="tile t2"><span>세션 현장</span></div>
-    <div class="tile t3"><span>프로젝트 회의</span></div>
-    <div class="tile t4"><span>뒤풀이</span></div>
-  </div>
+  <div class="section-label">뭉크 활동 기록</div>
   <div class="embed-card">
     <div>
-      <h4>MUNCH 활동 앨범 &amp; 인터랙티브 콘텐츠</h4>
-      <p>더 많은 활동 사진과 콘텐츠는 노션과 apption 링크에서 확인하세요.</p>
+      <h4>MUNCH 활동 기록</h4>
+      <p>지금까지의 활동 기록은 노션 페이지에서 확인하세요.</p>
     </div>
     <div style="display:flex; gap:10px; flex-wrap:wrap;">
-      <a class="btn btn-ghost" href="https://app.notion.com/p/34d23d52a3bc80c28e5efc37f93d5686?pvs=21" target="_blank" rel="noopener">사진첩 보기 →</a>
-      <a class="btn btn-primary" href="https://apption.co/embeds/e2e2843b" target="_blank" rel="noopener">콘텐츠 열기 →</a>
+      <a class="btn btn-primary" href="https://www.notion.so/9d423d52a3bc83d48a5f01dbd15a9164?source=copy_link" target="_blank" rel="noopener">활동기록 보기 →</a>
     </div>
   </div>
 </section>
@@ -369,7 +439,7 @@
 <footer>
   <div class="foot-logo display">MUNCH</div>
   <div>Make Up New Cultural Hype</div>
-  <div>© 2026 MUNCH. 서울권 대학생 마케팅 동아리</div>
+  <div>© 2026 MUNCH. 서울권 대학생 연합 마케팅 동아리</div>
 </footer>
 
 </body>
